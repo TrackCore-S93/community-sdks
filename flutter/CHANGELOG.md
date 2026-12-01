@@ -1,3 +1,10 @@
+## 0.1.4
+
+- `Topic.participantsCount`: how many different members have written a post
+  or a comment in the topic, for the "members" number on a topic card. It
+  needs the backend of 1 December 2026 or later.
+- A coaching-chat file can be of kind `video` (sent by the coach's side).
+
 ## 0.1.3
 
 - `posts.update` and `comments.update`: a member edits their own post (text,

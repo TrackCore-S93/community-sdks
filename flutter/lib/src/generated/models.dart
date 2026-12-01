@@ -406,6 +406,7 @@ final class Topic {
     required this.imageUrl,
     required this.coverUrl,
     required this.postsCount,
+    required this.participantsCount,
     required this.sortOrder,
     required this.isLive,
     required this.isTrending,
@@ -421,6 +422,7 @@ final class Topic {
         imageUrl: json['image_url'] as String,
         coverUrl: json['cover_url'] as String,
         postsCount: (json['posts_count'] as num).toInt(),
+        participantsCount: (json['participants_count'] as num).toInt(),
         sortOrder: (json['sort_order'] as num).toInt(),
         isLive: json['is_live'] as bool,
         isTrending: json['is_trending'] as bool,
@@ -445,6 +447,9 @@ final class Topic {
 
   /// How many posts the topic has.
   final int postsCount;
+
+  /// How many different members have written a post or a comment in the topic. A member who did both counts once. Hidden and deleted posts and comments do not count.
+  final int participantsCount;
 
   /// Position in the list, lowest first.
   final int sortOrder;
@@ -2002,7 +2007,7 @@ final class CoachMessage {
   /// The message's pictures.
   final List<CommunityImage> images;
 
-  /// The voice notes and documents on it. The coach's side can always send them; a member only when the creator allows it.
+  /// The voice notes, documents and videos on it. The coach's side can always send them; a member only voice notes and documents, and only when the creator allows it.
   final List<CoachFile> files;
 
   /// True when the side the call acts for wrote it: the member's own messages for the member, the coach's side's for a coach.
@@ -2088,7 +2093,7 @@ final class CoachMessagePage {
   final bool hasNewer;
 }
 
-/// A voice note or a document on a coaching-chat message.
+/// A voice note, a document or a video on a coaching-chat message.
 final class CoachFile {
   /// Builds a [CoachFile]. Normally it comes from the API.
   const CoachFile({
@@ -2115,7 +2120,7 @@ final class CoachFile {
   /// The file's id.
   final String id;
 
-  /// `voice` is a voice note, to play. `file` is a document, to open or save.
+  /// `voice` is a voice note, to play. `file` is a document, to open or save. `video` is a video, to play; only the coach's side sends one.
   final String kind;
 
   /// What the sender called the file.
@@ -2127,7 +2132,7 @@ final class CoachFile {
   /// The file's size in bytes. Null until the upload is finished.
   final int? bytes;
 
-  /// A voice note's length in milliseconds, when the sender gave it. Null otherwise.
+  /// A voice note's or a video's length in milliseconds, when the sender gave it. Null otherwise.
   final int? durationMs;
 
   /// A short-lived link to the file. Null until the upload is finished.

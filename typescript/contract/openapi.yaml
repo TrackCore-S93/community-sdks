@@ -6040,7 +6040,7 @@ components:
       type: object
       description: "One section of the community that posts are written in."
       x-go-type: httpx.topicBody
-      required: [id, name, description, image_url, cover_url, posts_count, sort_order, is_live, is_trending, created_at, updated_at]
+      required: [id, name, description, image_url, cover_url, posts_count, participants_count, sort_order, is_live, is_trending, created_at, updated_at]
       properties:
         id:
           type: string
@@ -6066,6 +6066,10 @@ components:
           type: integer
           description: "How many posts the topic has."
           example: 124
+        participants_count:
+          type: integer
+          description: "How many different members have written a post or a comment in the topic. A member who did both counts once. Hidden and deleted posts and comments do not count."
+          example: 37
         sort_order:
           type: integer
           description: "Position in the list, lowest first."

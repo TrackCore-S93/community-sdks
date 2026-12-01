@@ -196,6 +196,8 @@ export interface Topic {
   cover_url: string;
   /** How many posts the topic has. */
   posts_count: number;
+  /** How many different members have written a post or a comment in the topic. A member who did both counts once. Hidden and deleted posts and comments do not count. */
+  participants_count: number;
   /** Position in the list, lowest first. */
   sort_order: number;
   /** False hides the topic and its posts from members. */

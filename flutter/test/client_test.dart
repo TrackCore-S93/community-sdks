@@ -819,6 +819,25 @@ void main() {
         throwsA(isA<CommunityValidationException>()));
     expect(adapter.calls, hasLength(4));
   });
+
+  test('a topic carries how many members wrote in it', () {
+    final topic = Topic.fromJson({
+      'id': 'cm_top_1',
+      'name': 'Workout',
+      'description': '',
+      'image_url': '',
+      'cover_url': '',
+      'posts_count': 124,
+      'participants_count': 37,
+      'sort_order': 0,
+      'is_live': true,
+      'is_trending': true,
+      'created_at': '2026-12-01T08:00:00Z',
+      'updated_at': '2026-12-01T08:00:00Z',
+    });
+    expect(topic.postsCount, 124);
+    expect(topic.participantsCount, 37);
+  });
 }
 
 const Map<String, Object?> settingsJson = {
