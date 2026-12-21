@@ -515,3 +515,25 @@ test("a member's posts and comments are listed, and their own are edited", async
   assert.throws(() => c.comments.update("cm_cmt_1", {}), ValidationError);
   assert.equal(calls.length, 4);
 });
+
+test("the paywall switch: the creator sets it, the app reads it", async () => {
+  const { fetch, calls } = fakeFetch([
+    json(200, { paywall_enabled: true }),
+    session(),
+    json(200, { paywall_enabled: true }),
+  ]);
+  const creator = new Community({ apiKey: SECRET, baseUrl: base, fetch, runtime: "server" });
+  const changed = await creator.settings.update({ paywallEnabled: true });
+  assert.equal(calls[0].method + " " + calls[0].url, `PATCH ${base}/v1/settings`);
+  assert.deepEqual(calls[0].body, { paywall_enabled: true });
+  assert.equal(changed.paywall_enabled, true);
+
+  const app = new Community({ apiKey: PUBLISHABLE, baseUrl: base, fetch });
+  await app.initialize("ali");
+  const settings = await app.settings.get();
+  assert.equal(settings.paywall_enabled, true);
+  // The app cannot change it: refused before anything is sent.
+  const sent = calls.length;
+  await assert.rejects(app.settings.update({ paywallEnabled: false }));
+  assert.equal(calls.length, sent);
+});

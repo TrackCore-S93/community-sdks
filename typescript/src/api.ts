@@ -574,6 +574,8 @@ export interface UpdateSettingsParams extends CallOptions {
   coachChatVoiceEnabled?: boolean;
   /** Whether members may send documents in the coaching chat. */
   coachChatFilesEnabled?: boolean;
+  /** Whether the app shows a paywall. The app acts on it; the API refuses no call because of it. */
+  paywallEnabled?: boolean;
 }
 
 /** The creator's settings. */
@@ -599,6 +601,7 @@ export class SettingsAPI extends Namespace {
         coach_chat_enabled: changes.coachChatEnabled,
         coach_chat_voice_enabled: changes.coachChatVoiceEnabled,
         coach_chat_files_enabled: changes.coachChatFilesEnabled,
+        paywall_enabled: changes.paywallEnabled,
       },
     });
   }

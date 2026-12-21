@@ -662,6 +662,7 @@ final class SettingsApi {
     bool? coachChatEnabled,
     bool? coachChatVoiceEnabled,
     bool? coachChatFilesEnabled,
+    bool? paywallEnabled,
   }) async =>
       Settings.fromJson(
           _object(await _transport.request('PATCH', '/v1/settings',
@@ -680,5 +681,6 @@ final class SettingsApi {
                 'coach_chat_enabled': coachChatEnabled,
                 'coach_chat_voice_enabled': coachChatVoiceEnabled,
                 'coach_chat_files_enabled': coachChatFilesEnabled,
+                'paywall_enabled': paywallEnabled,
               }))));
 }

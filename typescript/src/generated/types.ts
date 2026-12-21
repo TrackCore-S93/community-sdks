@@ -778,6 +778,8 @@ export interface Settings {
   coach_chat_voice_enabled: boolean;
   /** Members may send documents in the coaching chat. The app shows its attach-file button only when this is true. The coach's side can always send them. */
   coach_chat_files_enabled: boolean;
+  /** Whether the app shows a paywall. Off unless the creator turns it on. The app acts on it: the API does not check a subscription and refuses no call because of it. */
+  paywall_enabled: boolean;
   /** The largest image upload, in bytes. Fixed, not a creator setting. */
   max_image_upload_bytes: number;
   /** False when this deployment has no image storage. */
@@ -820,6 +822,8 @@ export interface UpdateSettingsRequest {
   coach_chat_voice_enabled?: boolean | null;
   /** Whether members may send documents in the coaching chat. Off unless turned on. Turning it off later leaves the files already sent in place. */
   coach_chat_files_enabled?: boolean | null;
+  /** Whether the app shows a paywall. Off unless turned on. It changes nothing in the API: the app reads it and decides what to show. */
+  paywall_enabled?: boolean | null;
 }
 
 /** A member's coaching chat at a glance. */

@@ -1735,6 +1735,7 @@ final class Settings {
     required this.coachChatEnabled,
     required this.coachChatVoiceEnabled,
     required this.coachChatFilesEnabled,
+    required this.paywallEnabled,
     required this.maxImageUploadBytes,
     required this.imageUploadsEnabled,
     this.removedByThreshold,
@@ -1755,6 +1756,7 @@ final class Settings {
         coachChatEnabled: json['coach_chat_enabled'] as bool,
         coachChatVoiceEnabled: json['coach_chat_voice_enabled'] as bool,
         coachChatFilesEnabled: json['coach_chat_files_enabled'] as bool,
+        paywallEnabled: json['paywall_enabled'] as bool,
         maxImageUploadBytes: (json['max_image_upload_bytes'] as num).toInt(),
         imageUploadsEnabled: json['image_uploads_enabled'] as bool,
         removedByThreshold: json['removed_by_threshold'] == null
@@ -1798,6 +1800,9 @@ final class Settings {
 
   /// Members may send documents in the coaching chat. The app shows its attach-file button only when this is true. The coach's side can always send them.
   final bool coachChatFilesEnabled;
+
+  /// Whether the app shows a paywall. Off unless the creator turns it on. The app acts on it: the API does not check a subscription and refuses no call because of it.
+  final bool paywallEnabled;
 
   /// The largest image upload, in bytes. Fixed, not a creator setting.
   final int maxImageUploadBytes;

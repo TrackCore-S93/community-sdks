@@ -7092,7 +7092,7 @@ components:
       type: object
       description: "What the creator has chosen for the community."
       x-go-type: httpx.settingsBody
-      required: [max_images_per_post, reaction_order, comment_replies_enabled, feed_mode, report_threshold, search_page_size, bio_max_length, profile_viewing_enabled, push_enabled, coach_chat_enabled, coach_chat_voice_enabled, coach_chat_files_enabled, max_image_upload_bytes, image_uploads_enabled]
+      required: [max_images_per_post, reaction_order, comment_replies_enabled, feed_mode, report_threshold, search_page_size, bio_max_length, profile_viewing_enabled, push_enabled, coach_chat_enabled, coach_chat_voice_enabled, coach_chat_files_enabled, paywall_enabled, max_image_upload_bytes, image_uploads_enabled]
       properties:
         max_images_per_post:
           type: integer
@@ -7141,6 +7141,10 @@ components:
         coach_chat_files_enabled:
           type: boolean
           description: "Members may send documents in the coaching chat. The app shows its attach-file button only when this is true. The coach's side can always send them."
+          example: false
+        paywall_enabled:
+          type: boolean
+          description: "Whether the app shows a paywall. Off unless the creator turns it on. The app acts on it: the API does not check a subscription and refuses no call because of it."
           example: false
         max_image_upload_bytes:
           type: integer
@@ -7223,6 +7227,10 @@ components:
           type: [boolean, 'null']
           description: "Whether members may send documents in the coaching chat. Off unless turned on. Turning it off later leaves the files already sent in place."
           example: false
+        paywall_enabled:
+          type: [boolean, 'null']
+          description: "Whether the app shows a paywall. Off unless turned on. It changes nothing in the API: the app reads it and decides what to show."
+          example: true
     CoachChat:
       type: object
       description: "A member's coaching chat at a glance."

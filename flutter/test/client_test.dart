@@ -838,6 +838,23 @@ void main() {
     expect(topic.postsCount, 124);
     expect(topic.participantsCount, 37);
   });
+
+  test('the paywall switch: the creator sets it, the app reads it', () async {
+    var adapter = FakeAdapter([
+      json(200, {...settingsJson, 'paywall_enabled': true}),
+    ]);
+    final changed =
+        await creator(adapter).settings.update(paywallEnabled: true);
+    expect(adapter.calls.single.method, 'PATCH');
+    expect(adapter.calls.single.path, '/v1/settings');
+    expect(adapter.calls.single.json, {'paywall_enabled': true});
+    expect(changed.paywallEnabled, isTrue);
+
+    adapter = FakeAdapter([session(), json(200, settingsJson)]);
+    final c = app(adapter);
+    await c.initialize('ali');
+    expect((await c.settings.get()).paywallEnabled, isFalse);
+  });
 }
 
 const Map<String, Object?> settingsJson = {
@@ -853,6 +870,7 @@ const Map<String, Object?> settingsJson = {
   'coach_chat_enabled': true,
   'coach_chat_voice_enabled': false,
   'coach_chat_files_enabled': false,
+  'paywall_enabled': false,
   'max_image_upload_bytes': 10485760,
   'image_uploads_enabled': true,
 };

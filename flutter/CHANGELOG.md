@@ -1,3 +1,11 @@
+## 0.1.5
+
+- `Settings.paywallEnabled`: whether the creator wants the app to show a
+  paywall. Off by default. The app reads it with `settings.get()` and decides
+  what to show; the API refuses no call because of it. A creator's backend
+  sets it with `settings.update(paywallEnabled: true)`. It needs the backend
+  of 21 December 2026 or later.
+
 ## 0.1.4
 
 - `Topic.participantsCount`: how many different members have written a post
